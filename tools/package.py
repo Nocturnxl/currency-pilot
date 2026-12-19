@@ -135,6 +135,11 @@ def publish():
         ".prettierrc.json",
         "package.json",
         "package-lock.json",
+        "wrangler.jsonc",
+        "web/*.js",
+        "web/*.css",
+        "web/*.json",
+        "web/art/*.png",
         "desktop/Cargo.toml",
         "desktop/Cargo.lock",
         "desktop/tauri.conf.json",
@@ -157,6 +162,8 @@ def publish():
         "docs/*.md",
         "docs/*.png",
         "docs/brand/*.svg",
+        "docs/brand/*.jpg",
+        "docs/brand/*.png",
     ]
     paths = sorted({p for spec in allow for p in ROOT.glob(spec)})
     src = bundle(

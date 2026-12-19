@@ -1,18 +1,19 @@
 # Artwork and credits
 
-Currency Pilot uses five original illustrations generated with the built-in GPT Image tool. The game-inspired motif is a merchant presenting an armillary sphere in a candlelit counting house. The ledger, orb symbols and application icon use that same visual language. The small currency illustrations denote families of items. Use the displayed item name and tier when placing orders.
+Currency Pilot uses six original illustrations generated with the built-in GPT Image tool. A masked merchant presents an armillary sphere in a candlelit counting house. The small currency illustrations denote families of items. Use the displayed item name and tier when placing orders.
 
-The illustrations are bundled in the executable. The application never fetches artwork or fonts from the internet at runtime.
+Windows bundles the illustrations in the executable. The web version serves compressed images and the Cinzel font from the same site as the calculator.
 
 | Asset | Use |
 | --- | --- |
 | [The broker](../ui/art/the-broker.png) | Opening, loading and dimmed dashboard backgrounds |
-| [Armillary emblem](../ui/art/armillary.png) | Header, loading screen, Windows icon and repository |
+| [Armillary emblem](../ui/art/armillary.png) | Windows app icon, header and loading screen |
+| [Compass and ruby](../web/art/logo.png) | Web app, install icons, repository and [web link preview](brand/share.jpg) |
 | [Ledger frame](../ui/art/iron-frame.png) | Budget form, dialogs and iron texture |
 | [Currency seals](../ui/art/currencies.png) | Three-by-three sheet of original orb and gold illustrations |
 | [Trade summary](../ui/art/treasury.png) | Background detail in the ranked result |
 
-The heading typeface is [Cinzel](https://fonts.google.com/specimen/Cinzel), copyright 2020 The Cinzel Project Authors, distributed under the [SIL Open Font License 1.1](../ui/type/OFL.txt). Body text and tabular numbers use Windows system fonts.
+The heading typeface is [Cinzel](https://fonts.google.com/specimen/Cinzel), copyright 2020 The Cinzel Project Authors, distributed under the [SIL Open Font License 1.1](../ui/type/OFL.txt). Body text and tabular numbers use system fonts.
 
 [GGG’s public hourly archive](https://www.pathofexile.com/developer/docs/reference#currencyexchange) supplies volume data. Item names and identifiers are mapped using [PoE2 Scout](https://api.poe2scout.com/swagger/index.html). The gold table is based on [PoE2DB](https://poe2db.tw/us/Currency_Exchange). Game names and underlying data belong to their respective owners.
 
@@ -21,6 +22,17 @@ This product isn't affiliated with or endorsed by Grinding Gear Games in any way
 ## Image-generation prompts
 
 The following production prompts are included to document the artwork. Generated results can vary.
+
+<details>
+<summary>Compass and ruby</summary>
+
+Reference image [Armillary emblem](../ui/art/armillary.png). Transparent PNG.
+
+```text
+Create one original, iconic, polished logo emblem for Currency Pilot, a dark-fantasy currency trading calculator. Use the supplied armillary-sphere app artwork as the reference for its antique brass finish and blood-red gemstone. Reimagine it as a new, extremely clear face-on graphic mark for the same app. A single striking round blackened iron and dark oxblood enamel coin with an antique gold milled edge, the silhouette of an explorer's compass. On the face a bold dimensional gold C-shaped orbit ring with a single angular arrow tip at its opening, cut like a currency exchange arrow. A long elegant faceted gold compass needle crosses it diagonally from southwest to northeast and points upward right, extending a little past the coin, with a large brilliantly faceted round, saturated pigeon-blood ruby in a stepped gold bezel centered on the pivot. Small restrained Gothic cuts and only a few etched calibration marks. The arrow and compass needle should read instantly at tiny avatar size. A coherent, iconic silhouette, near symmetrical balance, clean broad planes, deeply recessed black shadows, strong contrast between the enamel and gold, a controlled white fire highlight on the upper left ruby facet. Premium dark fantasy treasury insignia crafted by an old master goldsmith, tangibly textured yet as disciplined and legible as a bold logo. Minimal details at edges. One solitary completed medallion, orthographic straight on, centered horizontally and vertically with a 6 percent clear margin all around including all points, square canvas, truly transparent empty background all the way around the silhouette so it will work on either pure white or a dark color. Keep the coin face itself completely opaque. No letters apart from the C suggested by the orbit, no writing, numerals, words, watermark, mockup, environment, square frame, glow, floor, drop shadow, sparkles or loose particles.
+```
+
+</details>
 
 <details>
 <summary>The broker</summary>

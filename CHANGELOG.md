@@ -1,5 +1,12 @@
 # Currency Pilot changes
 
+## Web edition · 19 December 2026
+
+- Added browser access with the same calculator, currency catalogue and recorded example as Windows 1.1.0.
+- Added a phone layout for comparing rotations, checking individual orders and adjusting filters.
+- Added optional home-screen installation, an offline example and a read-only Cloudflare Worker for completed exchange reports.
+- Kept the Windows release and its downloads intact.
+
 ## 1.1.0 · 19 December 2026
 
 - Rebuilt the budget screen around a full-width merchant illustration and a framed exchange form.

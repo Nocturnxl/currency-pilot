@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "currency-pilot",
+  "main": "web/worker.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": { "command": "npm run build:web", "watch_dir": ["ui", "web"] },
+  "assets": {
+    "directory": "./release/web",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "none"
+  },
+  "observability": { "enabled": false }
+}

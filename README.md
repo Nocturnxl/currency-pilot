@@ -1,25 +1,37 @@
 <div align="center">
 
-<img src="ui/art/armillary.png" alt="Currency Pilot armillary orb" width="92">
+<img src="docs/brand/logo.png" alt="Currency Pilot compass" width="92">
 
 # Currency Pilot
 
 **See the whole trade before you spend a single orb.**
 
-A standalone currency calculator for Path of Exile 2.<br>
+A Path of Exile 2 currency calculator for browsers and Windows.<br>
 Compare rotations, check your gold cost and see how long a margin might last.
 
 <a href="https://github.com/Nocturnxl/currency-pilot/releases/download/v1.1.0/Currency-Pilot-1.1.0-win64.zip"><img src="docs/brand/download.svg" width="306" alt="Download Currency Pilot 1.1.0 for Windows x64"></a>
 
-<img src="docs/brand/features.svg" alt="Version 1.1.0 · Windows x64 · Read only · Offline demo" width="406">
+<img src="docs/brand/features.svg" alt="Web · Windows x64 · Read only · Offline demo" width="406">
 
-[Download](#download) · [Quick start](#quick-start) · [20 Divine example](#a-20-divine-example) · [Privacy](#privacy) · [Documentation](#documentation)
+[Mobile](#on-a-phone-or-tablet) · [Windows](#download) · [Quick start](#quick-start) · [20 Divine example](#a-20-divine-example) · [Privacy](#privacy) · [Docs](#documentation)
 
 </div>
 
 <br>
 
 <a href="docs/start.png"><img src="docs/start.png" alt="Currency Pilot opens on a masked trader beside the currency budget, league, available gold and minimum return controls." width="100%"></a>
+
+## On a phone or tablet
+
+Playing on console? Keep Currency Pilot open beside your game. Enter your budget and pick the same league as your character. **Orders** shows what to give and request at the exchange. Tap **Rotations** to compare other routes or **Filters** to adjust your limits.
+
+<p align="center">
+  <a href="docs/mobile-budget.png"><img width="31%" src="docs/mobile-budget.png" alt="Enter a 20 Divine budget on a phone"></a>
+  <a href="docs/mobile-orders.png"><img width="31%" src="docs/mobile-orders.png" alt="See the stake, profit, available volume and gold cost for the top rotation"></a>
+  <a href="docs/mobile-rotations.png"><img width="31%" src="docs/mobile-rotations.png" alt="Compare and search ranked rotations"></a>
+</p>
+
+**Add to device** explains how to save a home-screen shortcut. After an online visit, supported browsers can reopen the recorded example offline. A new scan needs an internet connection. [Web setup and hosting](docs/Web.md)
 
 ## A 20 Divine example
 
@@ -58,7 +70,7 @@ The catch is gold. That rotation costs **435,280 gold**. The smaller test uses *
 
 ## Download
 
-[**Download Currency Pilot for Windows x64**](https://github.com/Nocturnxl/currency-pilot/releases/download/v1.1.0/Currency-Pilot-1.1.0-win64.zip) · [Release notes](https://github.com/Nocturnxl/currency-pilot/releases/tag/v1.1.0) · [Checksums](https://github.com/Nocturnxl/currency-pilot/releases/download/v1.1.0/SHA256SUMS.txt) · [Source ZIP](https://github.com/Nocturnxl/currency-pilot/releases/download/v1.1.0/Currency-Pilot-1.1.0-source.zip)
+[**Download Currency Pilot for Windows x64**](https://github.com/Nocturnxl/currency-pilot/releases/download/v1.1.0/Currency-Pilot-1.1.0-win64.zip) · [Release notes](https://github.com/Nocturnxl/currency-pilot/releases/tag/v1.1.0) · [Checksums](https://github.com/Nocturnxl/currency-pilot/releases/download/v1.1.0/SHA256SUMS.txt) · [Windows release source](https://github.com/Nocturnxl/currency-pilot/releases/download/v1.1.0/Currency-Pilot-1.1.0-source.zip) · [Current web and Windows source](https://github.com/Nocturnxl/currency-pilot/archive/refs/heads/main.zip)
 
 Extract **Currency-Pilot-1.1.0-win64.zip** and open **Currency Pilot.exe**. The program is unsigned. You can compare the ZIP’s SHA-256 hash with the published checksums.
 
@@ -87,15 +99,16 @@ The ranking compares estimated profit for a **single rotation**. A fill time can
 
 ## Privacy
 
-The calculator runs separately from the game. It requests public hourly reports from GGG and caches up to 72 reports locally. Your budget and manually entered quotes stay in the app session. The copy buttons write order text to the clipboard only when you select them.
+Your budget, league choice and manually entered quotes stay on your device. The browser requests public reports by hour through a Cloudflare Worker. Cloudflare receives normal web request information such as your IP address. The Windows app requests reports directly from GGG and keeps up to 72 reports locally. The copy buttons write order text to the clipboard only when you select them.
 
-No game login, game-file access, screen reading, input automation, trade placement or app analytics. The artwork, font and demonstration market are bundled locally.
+No game login, game-file access, screen reading, input automation, trade placement or app analytics. Both editions include the artwork, font and demonstration market.
 
 ## Documentation
 
 | Resource | Contents |
 | --- | --- |
 | [Player guide](docs/Guide.md) | Order-by-order walkthrough, filters, quote checks and forecast warnings |
+| [Web edition](docs/Web.md) | Mobile setup, offline behavior, local browser testing and Cloudflare deployment |
 | [Build and verification](docs/Engineering.md) | Rebuild the Windows app, inspect the calculations and run the tests |
 | [Release history](CHANGELOG.md) | Changes in the interface and packaging |
 | [Artwork and credits](docs/Artwork.md) | Original artwork, font license and data sources |

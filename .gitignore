@@ -1,4 +1,8 @@
 .local/
+.wrangler/
+.dev.vars*
+.env
+.env.*
 desktop/target/
 release/
 node_modules/

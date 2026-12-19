@@ -1,10 +1,12 @@
 # Currency Pilot 1.1
 
-A standalone Path of Exile 2 Currency Exchange calculator for Windows x64.
+A Path of Exile 2 Currency Exchange calculator for browsers and Windows x64.
+
+On a phone or tablet, open the web app alongside the game. Use **Orders** for the selected rotation, **Rotations** to compare alternatives, and **Filters** to change your limits. **Add to device** explains how to save a home-screen icon. A fresh scan needs a connection. The recorded example can work offline once the browser has saved the app.
 
 ## Start a scan
 
-1. Extract the Windows ZIP and open **Currency Pilot.exe**. The app is unsigned. It uses the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). No account, installer, Path of Building, Python or Node.js is needed to run it.
+1. Open Currency Pilot in your browser, or extract the Windows ZIP and open **Currency Pilot.exe**. The Windows app is unsigned and uses the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Neither version needs a game account.
 2. Enter a whole number of Divine, Chaos or Exalted Orbs. Select the league, enter your available gold if known, and set a minimum return. A blank gold field removes the spending limit. Zero means zero.
 3. Choose **Scan exchange**. Check the league and **Trades through** time. The app shows its first results after four hourly reports and continues to load up to 24 hours. **Explore a recorded market** opens a separate example without an internet connection.
 4. Start with **Most profit**. Each result shows how much to commit, what stays in reserve, what comes back and what you keep. Compare **Best return** or **Profit per gold** when your limiting resource changes.
@@ -49,7 +51,7 @@ The window asks how long this stake might keep meeting the chosen minimum return
 
 ## Data and privacy
 
-The automatic request goes to the [GGG public exchange archive](https://www.pathofexile.com/developer/docs/reference#currencyexchange) with an hour timestamp. The calculator keeps up to 72 public hourly summaries locally. Budgets and quote checks remain in the current session. It has no access to an account, game memory or game controls.
+The web edition uses a shared cache on Cloudflare. The Windows edition reads the [GGG public exchange archive](https://www.pathofexile.com/developer/docs/reference#currencyexchange) directly and keeps up to 72 public hourly summaries locally. Requests specify the hour. Budgets and quote checks remain in the current session. The calculator has no access to a game account, game memory or game controls.
 
 The included mapping uses [PoE2 Scout item identities](https://api.poe2scout.com/swagger/index.html) and the [PoE2DB exchange fee table](https://poe2db.tw/us/Currency_Exchange). Game changes can introduce missing items or outdated fees. **How it works** shows current coverage. Confirm costs in game before committing an order.
 

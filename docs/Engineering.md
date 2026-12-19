@@ -1,5 +1,7 @@
 # Building and checking Currency Pilot
 
+See the [web build and deployment guide](Web.md) for the browser edition. Both versions use the same market calculations and catalogue.
+
 ## Windows build
 
 The runtime has two parts. Rust uses WinHTTP to retrieve the GGG exchange archive. Tauri embeds the local HTML, scripts, styles, catalogue and example in a Windows executable. WebView2 renders them. The user does not run a server or install a build tool.
