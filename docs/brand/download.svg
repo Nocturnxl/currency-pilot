@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="306" height="50" viewBox="0 0 306 50" role="img" aria-label="Download for Windows x64">
+  <title>Download for Windows x64</title>
+  <defs>
+    <linearGradient id="enamel" x2="0" y2="1">
+      <stop stop-color="#86291b"/><stop offset=".48" stop-color="#651c13"/>
+      <stop offset=".52" stop-color="#4e110c"/><stop offset="1" stop-color="#681912"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="1" y2="0">
+      <stop stop-color="#9f693b"/><stop offset=".5" stop-color="#f2d097"/><stop offset="1" stop-color="#ac7640"/>
+    </linearGradient>
+  </defs>
+  <path fill="#160b07" stroke="url(#leaf)" stroke-width="1.6" d="M1 7L7 1H299L305 7V43L299 49H7L1 43Z"/>
+  <path fill="url(#enamel)" stroke="#a57141" d="M4 8L8 4H298L302 8V42L298 46H8L4 42Z"/>
+  <g fill="#e3bb75" stroke="#3f210d"><path d="M16 20L21 25L16 30L11 25Z"/><path d="M290 20L295 25L290 30L285 25Z"/></g>
+  <path d="M43 15v14m-6-6 6 6 6-6M34 29v5h18v-5" fill="none" stroke="#ffe2af" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="165" y="30.3" font-family="Georgia,DejaVu Serif,serif" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#ffe4ad" letter-spacing=".12">Download for Windows x64</text>
+</svg>

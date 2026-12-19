@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Currency Pilot</title>
+    <link rel="stylesheet" href="vault.css" />
+    <link rel="stylesheet" href="exchange.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-view="intro">
+    <div class="hall" aria-hidden="true"></div>
+    <header class="top">
+      <div class="wrap toolbar">
+        <button id="home" class="brand" aria-label="Currency Pilot, edit budget">
+          <img src="art/armillary.png" class="mark" alt="" />
+          <span>Currency Pilot</span>
+        </button>
+        <span class="section-name">Path of Exile 2</span>
+        <div class="grow"></div>
+        <button id="help" class="quiet icon-label"><span data-icon="help"></span>How it works</button>
+        <button class="secondary" id="pair" hidden><span data-icon="trade"></span>Check a pair</button>
+        <button class="primary" id="rescan" hidden><span data-icon="refresh"></span>Scan again</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="intro">
+        <div class="welcome">
+          <form id="start-form" class="start-form" novalidate>
+            <div class="intro-heading">
+              <h1>Currency Exchange</h1>
+              <div class="ornament" aria-hidden="true"><i></i></div>
+            </div>
+            <label class="stake-label" for="stake">Trading budget</label>
+            <div class="amount">
+              <input
+                type="number"
+                min="1"
+                max="1000000"
+                step="1"
+                aria-label="Starting amount"
+                autocomplete="off"
+                id="stake"
+                placeholder="e.g. 20"
+                required
+                autofocus
+              />
+              <span class="orb" data-orb="divine" id="base-icon" aria-hidden="true"></span>
+              <select id="base" aria-label="Starting currency">
+                <option value="divine">Divine Orbs</option>
+                <option value="exalted">Exalted Orbs</option>
+                <option value="chaos">Chaos Orbs</option>
+              </select>
+            </div>
+            <label
+              >League<select id="league">
+                <option value="@sc">Current league · Softcore</option>
+                <option value="@hc">Current league · Hardcore</option>
+                <option>Standard</option>
+                <option>Hardcore</option>
+                <option>Early Access</option>
+              </select></label
+            >
+            <div class="fields two">
+              <label
+                >Gold available<span class="input-pair"
+                  ><span class="orb" data-orb="gold" aria-hidden="true"></span
+                  ><input
+                    id="gold-start"
+                    type="number"
+                    min="0"
+                    max="1000000000000"
+                    placeholder="No limit"
+                    step="1" /></span
+              ></label>
+              <label
+                >Minimum return<span class="input-pair"
+                  ><input id="goal" type="number" min="0" max="100" step="any" value="8" /><span
+                    >%</span
+                  ></span
+                ></label
+              >
+            </div>
+            <p class="tiny muted">Leave gold blank to see all costs without a cap.</p>
+            <div id="start-error" class="error" role="alert" hidden></div>
+            <button type="submit" id="go" class="primary big">
+              Scan exchange <span data-icon="arrow"></span>
+            </button>
+            <button type="button" class="quiet" id="sample">
+              <span data-icon="book"></span>Explore a recorded market
+            </button>
+            <p class="trust"><span data-icon="clock"></span>Completed hourly trades · No account needed</p>
+          </form>
+        </div>
+      </section>
+      <section id="waiting" hidden role="status" aria-live="polite">
+        <div class="wait-box">
+          <div class="spinner"><img src="art/armillary.png" alt="" /></div>
+          <h2 id="wait-title">Checking the last completed hour</h2>
+          <p id="wait-text" class="muted"></p>
+          <progress id="progress" value="0" max="24"></progress>
+          <button class="secondary" id="stop">Back to budget</button>
+        </div>
+      </section>
+      <section id="main" hidden>
+        <div class="market-row">
+          <h2 id="league-name"></h2>
+          <span id="source"></span>
+          <span class="muted" id="asof"></span>
+          <div class="grow"></div>
+          <span class="muted" id="progress-note" role="status"></span>
+        </div>
+        <div class="alert" id="offline" role="status" hidden></div>
+        <form id="filters" novalidate>
+          <div class="filter-line">
+            <label class="fund"
+              >Budget<span class="input-pair"
+                ><input id="budget" type="number" min="1" max="1000000" step="1" /><span
+                  id="denom"
+                ></span></span
+            ></label>
+            <label>Gold limit<input id="gold" type="number" placeholder="No limit" step="1" min="0" /></label>
+            <label
+              >Min. return<span class="input-pair"
+                ><input id="target" type="number" min="0" max="100" step="any" /><span>%</span></span
+              ></label
+            >
+            <label
+              >Market<select id="scope">
+                <option value="currency">Core currencies</option>
+                <option value="all">All priced items</option>
+              </select></label
+            >
+            <button type="button" id="toggle" class="secondary" aria-expanded="false">
+              <span data-icon="filters"></span>More filters
+            </button>
+            <button type="button" id="edit" class="quiet">Edit budget</button>
+          </div>
+          <div id="advanced" hidden>
+            <div class="fields four">
+              <label
+                >Buffer per order<span class="input-pair"
+                  ><input type="number" id="slip" min="0" max="20" step=".25" /><span>%</span></span
+                ></label
+              >
+              <label
+                >Max. hourly volume<span class="input-pair"
+                  ><input type="number" id="share" min=".05" max="10" step=".05" /><span>%</span></span
+                ></label
+              >
+              <label
+                >Orders<select id="size">
+                  <option value="0">3 or 4 orders</option>
+                  <option value="3">3 orders</option>
+                  <option value="4">4 orders</option>
+                </select></label
+              >
+              <label
+                >Profit in<select id="payout">
+                  <option value="either">Any major currency</option>
+                  <option value="base">Starting currency</option>
+                  <option value="change">First conversion</option>
+                </select></label
+              >
+            </div>
+            <div class="spread">
+              <label class="check"
+                ><input type="checkbox" id="steady" />Also meet my target in 2 of the last 3 prior hours at
+                this stake</label
+              ><button id="defaults" class="small-link" type="button">Reset filters</button>
+            </div>
+          </div>
+        </form>
+        <div id="filter-error" class="error" role="alert" hidden></div>
+        <div class="scan-info"><span id="summary"></span><span id="assumptions"></span></div>
+        <div class="dashboard" id="dashboard">
+          <aside class="card catalog">
+            <div class="list-head">
+              <div class="spread">
+                <h2>Rotations <span id="count"></span></h2>
+                <select id="sort" aria-label="Sort by">
+                  <option value="profit">Most profit</option>
+                  <option value="roi">Best return</option>
+                  <option value="gold">Profit per gold</option>
+                </select>
+              </div>
+              <div class="finder">
+                <span data-icon="search"></span
+                ><input
+                  type="search"
+                  id="search"
+                  placeholder="Find a currency…"
+                  aria-label="Find a currency"
+                />
+              </div>
+            </div>
+            <div id="routes"></div>
+          </aside>
+          <article id="detail"></article>
+        </div>
+      </section>
+      <footer>
+        <span>Currency Pilot 1.1</span
+        ><span>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</span>
+      </footer>
+    </main>
+    <dialog id="manual" aria-labelledby="manual-head">
+      <div class="spread">
+        <h2 id="manual-head">How the scan works</h2>
+        <button class="quiet" id="close-help" aria-label="Close help"><span data-icon="close"></span></button>
+      </div>
+      <div id="manual-body"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

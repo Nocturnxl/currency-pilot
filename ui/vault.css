@@ -1,0 +1,429 @@
+/* The counting house. Artwork and typography are always loaded from the app. */
+@font-face {
+  font-family: Cinzel;
+  src: url('type/cinzel.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --bg: #0e0d0b;
+  --field: #0c0c0d;
+  --panel: #171615;
+  --line: #473b30;
+  --rim: #765839;
+  --accent: #e6be7b;
+  --amber: #efb763;
+  --blue: #91c8e8;
+  --mint: #9dd3ac;
+  --text: #f0e9da;
+  --muted: #bfb5a6;
+  --subtle: #ada091;
+  --error: #ffa998;
+  --heading: Cinzel, Georgia, serif;
+  --bar: 70px;
+  --iron: url('art/iron-frame.png');
+  --grain: var(--iron) center/163% 183%;
+  --relief: inset 0 0 0 1px #0d0b09, inset 0 0 0 2px #624c343b, inset 0 0 25px #0605046b, 0 4px 16px #0008;
+  --well: inset 0 2px 7px #000b, inset 0 0 0 1px #080706, 0 1px 0 #ffe6b510;
+  font:
+    14px/1.5 'Segoe UI Variable Text',
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: #755b38 #120f0c;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  isolation: isolate;
+}
+::selection {
+  background: #72411f;
+  color: #fff3cc;
+}
+.hall {
+  position: fixed;
+  inset: var(--bar) 0 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #06040526, transparent 12%, transparent 79%, #08060681 92%, #080706f0),
+    url('art/the-broker.png') 33% 42% / cover no-repeat;
+}
+body[data-view='main'] .hall {
+  background-image:
+    linear-gradient(180deg, #0b0b0bdc 0%, #0c0a09e8 48%, #0c0b0af2 98%), url('art/the-broker.png');
+}
+body[data-view='waiting'] .hall {
+  filter: brightness(0.56);
+}
+.wrap {
+  width: min(1480px, calc(100% - 76px));
+  margin-inline: auto;
+}
+.grow {
+  flex: 1;
+}
+.icon {
+  flex: none;
+  vertical-align: middle;
+}
+[data-icon] {
+  display: inline-flex;
+}
+.tiny {
+  font-size: 12px;
+}
+.small {
+  font-size: 13px;
+}
+.muted {
+  color: var(--muted);
+}
+.eyebrow,
+.rank-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 11px;
+  font-weight: 680;
+  color: var(--accent);
+}
+h1,
+h2,
+h3 {
+  font: 630 21px/1.25 var(--heading);
+  letter-spacing: 0.015em;
+  color: #efcf92;
+  text-shadow: 0 1px 2px #000;
+}
+h1 {
+  font-size: 32px;
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+}
+h3 {
+  font-size: 18px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+button,
+select,
+input[type='checkbox'],
+summary {
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font-weight: 560;
+  padding: 0;
+  transition:
+    color 0.13s,
+    border-color 0.13s,
+    filter 0.13s,
+    box-shadow 0.13s;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid #f0c483;
+  outline-offset: 3px;
+}
+input,
+select,
+textarea,
+.input-pair,
+.amount,
+.finder {
+  background-color: var(--field);
+  border: 1px solid #695337;
+  width: 100%;
+  border-radius: 2px;
+  color: var(--text);
+  box-shadow: var(--well);
+  height: 40px;
+  min-width: 0;
+}
+input,
+select,
+textarea {
+  padding: 8px 12px;
+  line-height: 1.4;
+}
+textarea {
+  height: auto;
+}
+input::placeholder {
+  color: #a79e8e;
+  font-weight: 420;
+}
+select {
+  appearance: none;
+  padding-right: 31px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #d6ae70 50%),
+    linear-gradient(135deg, #d6ae70 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 52%,
+    calc(100% - 11px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+select option {
+  color: var(--text);
+  background: #161411;
+}
+input[type='number'] {
+  appearance: textfield;
+}
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+  appearance: none;
+}
+input:focus,
+select:focus,
+.input-pair:focus-within,
+.finder:focus-within,
+.amount:focus-within {
+  outline: none;
+  border-color: #e0b571;
+  box-shadow:
+    0 0 9px #d5923c38,
+    inset 0 0 0 1px #91622970,
+    inset 0 1px 9px #000;
+}
+.input-pair,
+.amount,
+.finder {
+  display: flex;
+  align-items: center;
+}
+.input-pair > input,
+.amount > input,
+.amount > select,
+.finder > input {
+  border: none;
+  box-shadow: none;
+  outline: none;
+  background-color: transparent;
+  height: 100%;
+}
+.input-pair > span:not(.orb) {
+  padding-right: 12px;
+  color: var(--accent);
+  font-size: 14px;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #d8c8ad;
+  font-weight: 550;
+  font-size: 13px;
+  min-width: 0;
+}
+.fields {
+  display: grid;
+  gap: 15px;
+}
+.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.four {
+  grid-template-columns: 1fr 1fr 1.2fr 1.3fr;
+}
+.top {
+  position: relative;
+  box-shadow: 0 2px 12px #0009;
+  background:
+    linear-gradient(177deg, #1b1917a9, #100e0eda 50%, #0b0a09c9),
+    var(--iron) 50% 42% / 98% auto;
+}
+.top:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #462f1b, #bd8b4d 18%, #6d4d2d 45%, #ae8149 76%, #503720);
+  box-shadow:
+    0 1px #000,
+    inset 0 -1px #10080088;
+}
+.toolbar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-height: var(--bar);
+}
+.brand {
+  font: 680 24px/1.15 var(--heading);
+  letter-spacing: 0.03em;
+  gap: 12px;
+  color: #e9c684;
+  white-space: nowrap;
+  text-shadow: 0 2px 3px #000;
+}
+.brand:hover {
+  color: #ffe6b7;
+}
+.mark {
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 2px 4px #000);
+}
+.section-name {
+  padding: 3px 0 3px 18px;
+  position: relative;
+  letter-spacing: 1.3px;
+  font: 550 13px var(--heading);
+  color: #cfb996;
+}
+.section-name:before {
+  content: '';
+  width: 1px;
+  height: 26px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: linear-gradient(transparent, #ba8e51 25% 75%, transparent);
+}
+.primary,
+.secondary,
+.quiet {
+  min-height: 39px;
+  padding: 0 15px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.primary,
+.secondary {
+  text-shadow: 0 1px 2px #000;
+  background: linear-gradient(#352b22ce, #201d19e6 51%, #1f1a15e6 52%, #2c241deb), var(--grain);
+  color: #e5c797;
+  border: 1px solid #927046;
+  box-shadow:
+    0 1px 3px #0009,
+    inset 0 0 0 1px #100c09,
+    inset 0 0 0 2px #ddae6523,
+    inset 0 3px 2px #e1b67823;
+}
+.primary {
+  color: #ffdf9e;
+  background:
+    radial-gradient(ellipse at center, #b7322063, transparent 78%),
+    linear-gradient(180deg, #781f17aa, #601612be 50%, #4a100cef 52%, #641510cf), var(--grain);
+  border-color: #c09551;
+  font-weight: 670;
+  box-shadow:
+    0 2px 5px #000c,
+    inset 0 0 0 1px #100704,
+    inset 0 0 0 2px #dba64d69,
+    inset 0 3px 4px #fcb45340,
+    inset 0 -3px 6px #26060399;
+}
+.primary:not(:disabled):hover,
+.secondary:not(:disabled):hover,
+.secondary[aria-expanded='true'] {
+  border-color: #e7c287;
+  filter: brightness(1.2);
+}
+.primary:active,
+.secondary:active {
+  filter: brightness(0.92);
+  box-shadow: inset 0 2px 9px #000b;
+}
+.quiet {
+  color: #d0c1a9;
+  font-size: 13px;
+  padding: 0 9px;
+}
+.quiet:hover,
+.small-link:not(:disabled):hover {
+  color: #fff0cc;
+  text-shadow: 0 0 8px #ba7c4a88;
+}
+.quiet .icon {
+  color: #c89f60;
+}
+.small-link {
+  color: #efc689;
+  font-size: 13px;
+  text-align: left;
+}
+.slim {
+  min-height: 33px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+/* The nine seals share one transparent image. Item names carry the meaning. */
+.orb {
+  display: inline-block;
+  flex: none;
+  width: 1.7em;
+  aspect-ratio: 1;
+  vertical-align: middle;
+  background: url('art/currencies.png') 50% 100%/300% 300% no-repeat;
+  filter: drop-shadow(0 2px 2px #000b);
+}
+[data-orb='divine'] {
+  background-position: 0 0;
+}
+[data-orb='exalted'] {
+  background-position: 50% 0;
+}
+[data-orb='chaos'] {
+  background-position: 100% 0;
+}
+[data-orb='transmute'] {
+  background-position: 0 50%;
+}
+[data-orb='aug'] {
+  background-position: 50% 50%;
+}
+[data-orb='vaal'] {
+  background-position: 100% 50%;
+}
+[data-orb='annul'] {
+  background-position: 0 100%;
+}
+[data-orb='gold'] {
+  background-position: 100% 100%;
+}

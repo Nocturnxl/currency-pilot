@@ -1,0 +1,7 @@
+.local/
+desktop/target/
+release/
+node_modules/
+__pycache__/
+.ruff_cache/
+desktop/gen/

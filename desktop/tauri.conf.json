@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Currency Pilot",
+  "version": "1.1.0",
+  "identifier": "local.currencypilot.poe2",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{
+      "title": "Currency Pilot   ·   PoE 2",
+      "label": "main",
+      "width": 1340, "height": 875, "minWidth": 780, "minHeight": 580,
+      "center": true, "resizable": true, "visible": false,
+      "preventOverflow": {"width":16,"height":48},
+      "backgroundColor": "#100e0c"
+    }],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.ico"] }
+}
